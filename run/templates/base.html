@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bank of Children</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<header class="site-header">
+    <div class="brand">
+        <div class="logo-circle">BC</div>
+        <div class="brand-text">
+            <h1>Bank of Children</h1>
+            <span class="tagline">Safe. Simple. Yours.</span>
+        </div>
+    </div>
+    <nav class="nav">
+        {% if session.get("user_id") %}
+            <a href="{{ url_for('home') }}">Dashboard</a>
+            <a href="{{ url_for('transaction.history') }}">Transactions</a>
+            <a class="btn-ghost" href="{{ url_for('auth.logout') }}">Logout</a>
+        {% else %}
+            <a href="{{ url_for('auth.login') }}">Login</a>
+            <a class="btn-primary" href="{{ url_for('auth.register') }}">Open Account</a>
+        {% endif %}
+    </nav>
+</header>
+
+<main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-stack">
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+    <p>© {{ 2025 }} Bank of Children. For learning/demo use.</p>
+</footer>
+</body>
+</html>

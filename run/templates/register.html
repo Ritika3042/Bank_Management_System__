@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="auth-card">
+    <h2>Open your account</h2>
+    <p class="muted">Join the Bank of Children</p>
+    <form method="POST" class="form-grid">
+        <label>
+            <span>Choose a username</span>
+            <input type="text" name="username" placeholder="e.g., alex_k" required>
+        </label>
+        <label>
+            <span>Create a password</span>
+            <input type="password" name="password" placeholder="Minimum 4 characters" required>
+        </label>
+        <button type="submit" class="btn-primary full">Create Account</button>
+    </form>
+    <p class="muted small">
+        Already registered? <a href="{{ url_for('auth.login') }}">Log in</a>
+    </p>
+</section>
+{% endblock %}

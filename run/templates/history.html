@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+    <div class="row-between">
+        <div>
+            <h2>Transaction History</h2>
+            <p class="muted">All your deposits and withdrawals in one place.</p>
+        </div>
+        <div class="balance-chip">Balance: ₹ {{ '%.2f'|format(balance|float) }}</div>
+    </div>
+
+    <div class="table-wrap">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Type</th>
+                    <th>Amount (₹)</th>
+                    <th>Date & Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if transactions and transactions|length > 0 %}
+                    {% for tx in transactions %}
+                    <tr>
+                        <td>
+                            <span class="pill {{ 'green' if tx.type == 'Deposit' else 'red' }}">{{ tx.type }}</span>
+                        </td>
+                        <td>{{ '%.2f'|format(tx.amount|float) }}</td>
+                        <td>{{ tx.date }}</td>
+                    </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="3" class="muted">No transactions yet.</td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}
+
